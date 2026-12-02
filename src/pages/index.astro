@@ -2,22 +2,28 @@
 // トップページ（/）
 import Layout from '../layouts/Layout.astro';
 import ToolList from '../components/ToolList.astro';
+import Icon from '../components/Icon.astro';
 import { SITE, tools, categories } from '../data/tools';
 ---
 <Layout title={`${SITE.name}｜毎日の計算をかんたんに`}>
   <section class="hero">
     <h1>毎日の「いくら？」「何日？」を<br />かんたん計算</h1>
-    <p class="lead">使いたい計算機を下から選んで、数字を入れるだけ。結果はすぐに表示されます。入力した数字はどこにも送信されません。</p>
+    <p class="lead">使いたい計算機を下から選んで、数字を入れるだけ。結果はすぐに表示されます。</p>
+    <ul class="trust">
+      <li><Icon name="free" size={18} />無料・登録なし</li>
+      <li><Icon name="lock" size={18} />入力した数字は送信されません</li>
+      <li><Icon name="phone" size={18} />スマホでも使いやすい</li>
+    </ul>
   </section>
 
   <nav class="jump" aria-label="カテゴリ">
-    {categories.map((c) => <a href={`#cat-${c.id}`}>{c.name}</a>)}
+    {categories.map((c) => <a href={`#cat-${c.id}`}><Icon name={c.id} size={16} />{c.name}</a>)}
   </nav>
 
   {categories.map((c) => (
-    <section class="cat" id={`cat-${c.id}`}>
-      <h2>{c.name}</h2>
-      <ToolList items={tools.filter((t) => t.cat === c.id)} />
+    <section class="cat reveal" id={`cat-${c.id}`}>
+      <h2 class="cat-title"><span class="cat-icon"><Icon name={c.id} size={20} /></span>{c.name}</h2>
+      <ToolList items={tools.filter((t) => t.cat === c.id)} grid />
     </section>
   ))}
 </Layout>

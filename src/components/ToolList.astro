@@ -1,13 +1,16 @@
 ---
 // 計算機へのリンクの一覧（トップページと、各ページ下の「ほかの計算機」で使用）
+// grid を付けると、広い画面で2列のカードになります（トップページ用）。
+import Icon from './Icon.astro';
 import { link, type Tool } from '../data/tools';
-interface Props { items: Tool[] }
-const { items } = Astro.props;
+interface Props { items: Tool[]; grid?: boolean }
+const { items, grid = false } = Astro.props;
 ---
-<ul class="tool-list">
+<ul class:list={['tool-list', { 'tool-grid': grid }]}>
   {items.map((t) => (
     <li>
       <a href={link(t.slug)}>
+        <span class="tool-icon"><Icon name={t.cat} /></span>
         <span class="tool-text">
           <span class="tool-name">{t.name}</span>
           <span class="tool-desc">{t.desc}</span>

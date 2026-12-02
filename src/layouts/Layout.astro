@@ -78,6 +78,17 @@ const description = tool ? `${tool.lead}` : SITE.description;
       )}
       {tool && <a class="back" href={link()}>← トップページへ戻る</a>}
     </main>
+    <script>
+      // 答えの数字が変わったら、軽く「ポン」と動かして変化に気づきやすくする
+      // （動きを減らす設定の人には CSS 側で動かさない）
+      document.querySelectorAll('.answer-num').forEach((el) => {
+        new MutationObserver(() => {
+          el.classList.remove('pop');
+          void (el as HTMLElement).offsetWidth;
+          el.classList.add('pop');
+        }).observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    </script>
 
     <footer class="site-footer">
       <div class="container">
