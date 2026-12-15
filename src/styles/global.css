@@ -265,3 +265,102 @@ tr.on td { background: var(--answer); font-weight: 700; }
     .main > .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; animation-delay: 0s; }
   }
 }
+
+/* =============================================
+   2026-12-15 デザイン刷新（Studio.Drop 風：ミント→ティールのグラデ、浮いたガラス風ヘッダー、
+   大きな英字見出し、白い角丸カード、グラデーションの数字）
+   元に戻すときは、この区切りから下を消せば前の見た目に戻ります。
+   ============================================= */
+:root {
+  --page: #f7f8f8;
+  --line: #e3e8e8;
+  --accent: #0e7f8c;        /* 文字にも使うので、白地で読める濃さのティール */
+  --accent-dark: #0a5f69;
+  --accent-soft: #e3f4f3;
+  --mint: #bdeee0;
+  --teal: #3cc4cf;
+  --deep: #13a0b0;
+  --surface: #f3f6f6;
+  --answer: #eef9f7;
+  --answer-ink: #0a5f69;
+  --bar: #b6dfe0;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .02);
+  --shadow-hover: 0 14px 40px rgba(20, 90, 100, .10);
+  --f-head: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --f-body: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+body {
+  background: linear-gradient(180deg, #c6e9ee 0, #e3f4f3 260px, var(--page) 620px) no-repeat, var(--page);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 { letter-spacing: -.01em; }
+h1 { font-weight: 700; }
+
+/* ヘッダー：画面の上に浮いたガラスの帯 */
+.site-header { top: 12px; margin: 12px auto 0; max-width: 744px; width: calc(100% - 24px); border: 1px solid rgba(255, 255, 255, .9); border-radius: 18px;
+  background: rgba(255, 255, 255, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(20, 90, 100, .08); }
+.site-header .container { padding: 8px 8px 8px 16px; }
+.logo { font-family: var(--f-head); font-size: 18px; letter-spacing: -.02em; }
+.logo img { width: 26px; height: 26px; }
+.header-link { background: #111; color: #fff; border: 0; border-radius: 12px; padding: 9px 16px; font-size: 14px; }
+.header-link:hover { background: #333; }
+
+/* トップの見出し：大きな白い英字＋日本語 */
+.hero { background: none; border: 0; box-shadow: none; text-align: center; align-items: center; padding: 48px 0 8px; margin-top: 0; gap: 12px; }
+.hero-big { margin: 0; font-family: "Inter", sans-serif; font-weight: 700; font-size: clamp(46px, 13vw, 92px); line-height: 1; letter-spacing: -.05em;
+  background: linear-gradient(180deg, #fff 20%, rgba(255, 255, 255, .6)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(30, 140, 150, .20)); }
+.hero h1 { font-size: clamp(22px, 5.6vw, 30px); }
+.hero .lead { max-width: 34em; }
+.trust { justify-content: center; }
+.trust li { background: rgba(255, 255, 255, .8); border: 1px solid #fff; border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--accent-dark); }
+
+/* カテゴリのボタン */
+.jump { justify-content: center; }
+.jump a { border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); box-shadow: none; }
+.jump a:hover { background: var(--accent-soft); border-color: var(--teal); }
+
+/* セクション見出し：小さなグラデの線＋太字 */
+.cat-title { font-size: 22px; letter-spacing: -.02em; }
+.cat-icon { border-radius: 12px; background: linear-gradient(135deg, var(--mint), var(--teal) 55%, var(--deep)); }
+.related h2, .guide h2 { display: flex; align-items: center; gap: 10px; }
+.related h2::before, .guide h2::before { content: ""; width: 16px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--mint), var(--teal)); flex: none; }
+
+/* カード類：白・大きな角丸・細い線 */
+.card, .result, .tool-list, .tool-grid a, .faq-item, .example { border-radius: 24px; }
+.card, .result { border: 1px solid var(--line); box-shadow: none; padding: 24px; }
+.result { border-top: 1px solid var(--line); background: #fff; }
+.tool-grid a { border-radius: 20px; box-shadow: none; }
+.tool-grid a:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); }
+.tool-icon { border-radius: 14px; background: var(--accent-soft); color: var(--accent-dark); }
+.tool-arrow { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; font-size: 20px; }
+.faq-item { border-radius: 18px; background: #fff; }
+.example { border-radius: 16px; }
+.item, .rank li, .transfer, .op { border-radius: 16px; }
+
+/* 番号の丸・ボタン・入力欄 */
+.badge { background: #111; }
+.howto li::before { background: #111; color: #fff; }
+.qa-mark.q { background: #111; }
+.qa-mark.a { background: var(--accent-soft); color: var(--accent-dark); }
+.inwrap, .select { border: 1.5px solid var(--line); border-radius: 14px; background: #fff; }
+.inwrap:focus-within, .select:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(60, 196, 207, .18); }
+.choice span { border: 1.5px solid var(--line); }
+.choice input:checked + span { background: #111; border-color: #111; }
+.btn { border: 0; background: #111; color: #fff; border-radius: 12px; }
+.btn:hover { background: #333; }
+
+/* いちばん大きな答え：淡いミントの面＋ティールのグラデーション数字 */
+.answer { border-left: 0; border-radius: 20px; padding: 18px 22px;
+  background: linear-gradient(135deg, #f1fbf8 0%, #e1f5f5 100%); border: 1px solid #d3eeee; }
+.answer-label { color: var(--accent-dark); }
+.answer-num { font-family: "Inter", var(--f-body); letter-spacing: -.03em;
+  background: linear-gradient(100deg, var(--accent-dark), var(--deep)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.answer-num small { color: var(--accent-dark); -webkit-text-fill-color: var(--accent-dark); }
+.tag.best, .rank li.top { background: var(--answer); color: var(--answer-ink); }
+.rank li.top { border: 1.5px solid var(--teal); }
+.bar i, .chart .c-gain { background: linear-gradient(90deg, var(--teal), var(--deep)); fill: var(--deep); }
+tr.on td { background: var(--answer); }
+
+/* フッター */
+.site-footer { background: transparent; border-top: 1px solid var(--line); }
